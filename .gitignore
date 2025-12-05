@@ -1,0 +1,6 @@
+/.vscode
+/.zig-cache
+
+# output
+/src/libmath_ext.*
+/src/math_ext.*
