@@ -18,7 +18,7 @@ pub fn build(b: *std.Build) void {
         .name = "math_ext",
         .linkage = .dynamic,
         .root_module = mod,
-        .use_llvm = false,
+        .use_llvm = !(b.option(bool, "no-llvm", "use self-hosted backend") orelse false),
     });
 
     const install = b.addInstallArtifact(lib, .{ .dest_dir = .{ .override = .{ .custom = "../src" } } });
